@@ -5,14 +5,15 @@ interface Props {
 }
 
 export function NotesSummary({ session }: Props) {
-  const duration = session.endTime
-    ? Math.round((session.endTime - session.startTime) / 60000)
-    : 0
+  const durationMs = session.endTime ? session.endTime - session.startTime : 0
+  const durationMin = Math.floor(durationMs / 60000)
+  const durationSec = Math.floor((durationMs % 60000) / 1000)
+  const durationStr = durationMin > 0 ? `${durationMin}m ${durationSec}s` : `${durationSec}s`
 
   return (
     <div className="px-4 py-2 flex flex-col gap-4">
       <div className="text-xs text-zinc-500 font-medium uppercase tracking-widest">
-        {new Date(session.startTime).toLocaleDateString()} · {duration}m
+        {new Date(session.startTime).toLocaleDateString()} · {durationStr}
       </div>
 
       {session.summary && (
